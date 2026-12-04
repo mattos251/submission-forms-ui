@@ -114,6 +114,11 @@ label {
   border-color: var(--color-primary-dark);
 }
 
+.file-input-wrapper:focus-within .file-input-label {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .file-name {
   margin-top: 10px;
   color: var(--color-text-muted);
@@ -190,7 +195,7 @@ button:disabled {
   color: #0c5460;
 }
 
-.result h3 {
+.result h2 {
   margin-bottom: 10px;
   font-size: 16px;
 }
@@ -233,5 +238,17 @@ button:disabled {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+
+  .file-input-label,
+  button,
+  .download-link {
+    transition: none;
   }
 }

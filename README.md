@@ -19,6 +19,16 @@ python -m http.server 8080
 
 Depois abra `http://localhost:8080` (ou a porta exibida).
 
+## Configuração da API
+
+A URL da API vem da meta tag `api-url` no `index.html`:
+
+```html
+<meta name="api-url" content="http://localhost:3000/api/v1/conversions">
+```
+
+Para apontar para outro ambiente, altere o atributo `content`. Se a meta tag estiver ausente ou vazia, a aplicação usa `http://localhost:3000/api/v1/conversions`.
+
 ## Testes
 
 ```bash

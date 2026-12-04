@@ -5,6 +5,7 @@ import { createResultPanel } from './ui/resultPanel.js';
 
 const form = document.getElementById('upload-form');
 const submitButton = document.getElementById('submit-button');
+const idleButtonLabel = submitButton.textContent;
 
 const fileField = createFileField({
   dropZone: document.getElementById('drop-zone'),
@@ -23,12 +24,9 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const file = fileField.getSelectedFile();
-  if (!file) {
-    resultPanel.showError(MESSAGES.selectFile);
-    return;
-  }
 
   submitButton.disabled = true;
+  submitButton.textContent = MESSAGES.convertingButton;
   resultPanel.showLoading(MESSAGES.processing);
 
   try {
@@ -38,5 +36,6 @@ form.addEventListener('submit', async (event) => {
     resultPanel.showError(error.message);
   } finally {
     submitButton.disabled = false;
+    submitButton.textContent = idleButtonLabel;
   }
 });
