@@ -153,6 +153,15 @@ button:disabled {
 
 /* Note */
 
+.copyright {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 .note {
   margin-top: 15px;
   padding: 10px 12px;

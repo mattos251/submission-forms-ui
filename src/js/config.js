@@ -1,11 +1,11 @@
-const DEFAULT_API_URL = 'http://localhost:3000/api/v1/conversions';
-
-// globalThis.document é usado para que o módulo também carregue no Node (testes), onde document não existe.
-export function resolveApiUrl(doc) {
-  return doc?.querySelector('meta[name="api-url"]')?.content || DEFAULT_API_URL;
+// Recebe o objeto de ambiente (import.meta.env no build) para manter o módulo testável no Node.
+export function readApiUrl(env) {
+  const apiUrl = env?.VITE_API_URL;
+  if (!apiUrl) {
+    throw new Error('VITE_API_URL não definida. Copie .env.example para .env e preencha a URL da API.');
+  }
+  return apiUrl;
 }
-
-export const API_URL = resolveApiUrl(globalThis.document);
 
 export const DOWNLOAD_FILE_NAME = 'dspace-conversion.zip';
 

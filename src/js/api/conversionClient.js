@@ -1,4 +1,4 @@
-import { API_URL, MESSAGES } from '../config.js';
+import { MESSAGES } from '../config.js';
 
 export class ConversionError extends Error {
   constructor(message) {
@@ -7,12 +7,12 @@ export class ConversionError extends Error {
   }
 }
 
-export async function convertInputForms(file, fetchFn = fetch) {
+export async function convertInputForms(file, { apiUrl, fetchFn = fetch } = {}) {
   const formData = new FormData();
   formData.append('file', file);
 
   try {
-    const response = await fetchFn(API_URL, { method: 'POST', body: formData });
+    const response = await fetchFn(apiUrl, { method: 'POST', body: formData });
     if (!response.ok) {
       throw new ConversionError(await readErrorMessage(response));
     }

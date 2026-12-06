@@ -1,23 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveApiUrl, API_URL } from '../src/js/config.js';
+import { readApiUrl } from '../src/js/config.js';
 
-function fakeDocument(content) {
-  return {
-    querySelector: (selector) =>
-      selector === 'meta[name="api-url"]' && content !== undefined ? { content } : null,
-  };
-}
-
-test('resolveApiUrl uses the api-url meta tag when it is set', () => {
+test('readApiUrl returns the VITE_API_URL value', () => {
   assert.equal(
-    resolveApiUrl(fakeDocument('https://api.example.com/v1/conversions')),
+    readApiUrl({ VITE_API_URL: 'https://api.example.com/v1/conversions' }),
     'https://api.example.com/v1/conversions',
   );
 });
 
-test('resolveApiUrl falls back to the default when the meta tag is missing or empty', () => {
-  assert.equal(resolveApiUrl(fakeDocument()), API_URL);
-  assert.equal(resolveApiUrl(fakeDocument('')), API_URL);
-  assert.equal(resolveApiUrl(undefined), API_URL);
+test('readApiUrl fails with a clear message when VITE_API_URL is missing or empty', () => {
+  assert.throws(() => readApiUrl({}), /VITE_API_URL não definida/);
+  assert.throws(() => readApiUrl({ VITE_API_URL: '' }), /VITE_API_URL não definida/);
+  assert.throws(() => readApiUrl(undefined), /VITE_API_URL não definida/);
 });

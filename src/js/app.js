@@ -1,8 +1,9 @@
 import { convertInputForms } from './api/conversionClient.js';
-import { MESSAGES } from './config.js';
+import { MESSAGES, readApiUrl } from './config.js';
 import { createFileField } from './ui/fileField.js';
 import { createResultPanel } from './ui/resultPanel.js';
 
+const apiUrl = readApiUrl(import.meta.env);
 const form = document.getElementById('upload-form');
 const submitButton = document.getElementById('submit-button');
 const idleButtonLabel = submitButton.textContent;
@@ -30,7 +31,7 @@ form.addEventListener('submit', async (event) => {
   resultPanel.showLoading(MESSAGES.processing);
 
   try {
-    const blob = await convertInputForms(file);
+    const blob = await convertInputForms(file, { apiUrl });
     resultPanel.showSuccess(blob);
   } catch (error) {
     resultPanel.showError(error.message);
